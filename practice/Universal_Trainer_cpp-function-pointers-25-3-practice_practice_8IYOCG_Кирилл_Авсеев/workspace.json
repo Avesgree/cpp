@@ -1,0 +1,331 @@
+{
+  "workType": "practice",
+  "releaseId": "8IYOCG",
+  "student": "Кирилл Авсеев",
+  "group": "9/2-РПО-25/2",
+  "version": "The Grid Edition 2.4.4 · 1.1 · 8IYOCG",
+  "startedAt": "2026-12-10T14:12:23.425953095Z",
+  "updatedAt": "2026-12-10T15:30:45.150358071Z",
+  "tasks": {
+    "1.1": {
+      "code": "#include \u003ciostream\u003e\nint main(){\n    int data[5]{};\n    for(int\u0026 x:data) std::cin\u003e\u003ex;\n    int sum=0, maximum=data[0], negative=0;\n    for(const int *p = data; p != data +5; ++p){\n        sum += *p;\n        if (*p \u003e maximum) \n            maximum = *p;\n        if (*p \u003c 0) \n            ++negative;\n    }\n    std::cout \u003c\u003c sum \u003c\u003c \" \" \u003c\u003c maximum \u003c\u003c \" \" \u003c\u003c negative;\n    // TODO: обход через указатель и вывод\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "d3093d39cae1ba0fb6757a3f336eca271678dc06d3b5e08d6c2d766ca23c7a3e",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "1 -4 7 0 -2\n",
+            "expected": "2 7 2\n",
+            "actual": "2 7 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1049,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Все отрицательные",
+            "input": "-5 -4 -3 -2 -1\n",
+            "expected": "-15 -1 5\n",
+            "actual": "-15 -1 5",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1051,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Нули",
+            "input": "0 0 0 0 0\n",
+            "expected": "0 0 0\n",
+            "actual": "0 0 0",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 846,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Границы",
+            "input": "100 -100 100 -100 100\n",
+            "expected": "100 100 2\n",
+            "actual": "100 100 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1046,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Повторы",
+            "input": "-8 -8 3 3 3\n",
+            "expected": "-7 3 2\n",
+            "actual": "-7 3 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1044,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5039,
+        "checkedAt": "2026-12-10T14:24:31.48937459Z"
+      },
+      "updatedAt": "2026-12-10T14:24:36.52898037Z"
+    },
+    "1.2": {
+      "code": "#include \u003ciostream\u003e\nint main(){\n    int a[2][3]{};\n    for(auto\u0026 row:a) for(int\u0026 x:row) std::cin\u003e\u003ex;\n    int row{},col{},value{}; std::cin\u003e\u003erow\u003e\u003ecol\u003e\u003evalue;\n    if (row \u003e= 1 \u0026\u0026 row \u003c= 2 \u0026\u0026 col \u003c= 3) {\n        int *p = a[row - 1];\n        *(p + col - 1) = value;\n    } else {\n    std::cout \u003c\u003c \"Invalid\\n\";\n    }\n    const int * r0 = a[0];\n    const int * r1 = a[1];\n    int s0 = *r0 + *(r0 + 1) + *(r0 + 2);\n    int s1 = *r1 + *(r1 + 1) + *(r1 + 2);\n    std::cout \u003c\u003c s0 \u003c\u003c \" \" \u003c\u003c s1;\n    // TODO: изменение и суммы\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "7ab2871f8ef8c42cbf44e0ad08dde64503794325c05b5e46b41d280e425f2e4e",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "1 2 3 4 5 6\n2 1 10\n",
+            "expected": "6 21\n",
+            "actual": "6 21",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1067,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Первый",
+            "input": "1 2 3 4 5 6\n1 1 -1\n",
+            "expected": "4 15\n",
+            "actual": "4 15",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1067,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Последний",
+            "input": "0 0 0 0 0 0\n2 3 100\n",
+            "expected": "0 100\n",
+            "actual": "0 100",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1081,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Неверная строка",
+            "input": "1 2 3 4 5 6\n0 2 9\n",
+            "expected": "Invalid\n6 15\n",
+            "actual": "Invalid\n6 15",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 859,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Неверный столбец",
+            "input": "-1 -2 -3 -4 -5 -6\n2 4 9\n",
+            "expected": "Invalid\n-6 -15\n",
+            "actual": "Invalid\n-6 -15",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1063,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5139,
+        "checkedAt": "2026-12-10T14:41:23.09441383Z"
+      },
+      "updatedAt": "2026-12-10T14:41:28.234462721Z"
+    },
+    "2.1": {
+      "code": "#include \u003ciostream\u003e\nint twice(int x){return 2*x;}\nint decrease(int x){return x-10;}\nint square(int x){return x*x;}\nint main(){int mode{},x{};std::cin\u003e\u003emode\u003e\u003ex;\nint (*action)(int) = nullptr;\nif (mode == 1)\n    action = twice;\nelse if (mode == 2)\n    action = decrease;\nelse if (mode == 3)\n    action = square;\nif (action){\n    std::cout \u003c\u003c action(x);\n} else {\n    std::cout \u003c\u003c \"Invalid\";\n}\n    // TODO: указатель, выбор и вызов\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "c5624ecd66041dedd65e05d4d128c73ec5f99441f1e80f067bf4cd79ca8504e1",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "1 7\n",
+            "expected": "14\n",
+            "actual": "14",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1074,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Вычитание",
+            "input": "2 -3\n",
+            "expected": "-13\n",
+            "actual": "-13",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1063,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Квадрат",
+            "input": "3 -9\n",
+            "expected": "81\n",
+            "actual": "81",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1060,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Граница",
+            "input": "3 100\n",
+            "expected": "10000\n",
+            "actual": "10000",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1088,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Неизвестный режим",
+            "input": "4 0\n",
+            "expected": "Invalid\n",
+            "actual": "Invalid",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1286,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 5573,
+        "checkedAt": "2026-12-10T14:46:50.389782714Z"
+      },
+      "updatedAt": "2026-12-10T14:46:55.963402725Z"
+    },
+    "2.2": {
+      "code": "#include \u003ciostream\u003e\nint add(int a,int b){return a+b;}\nint sub(int a,int b){return a-b;}\nint mul(int a,int b){return a*b;}\nint main(){int a{},b{},q{};std::cin\u003e\u003ea\u003e\u003eb\u003e\u003eq;\nint (*ops[3])(int,int) = {add, sub, mul};\nfor (int i = 0; i \u003c q; ++i) {\n    int mode{};\n    std::cin \u003e\u003e mode;\n    if (mode \u003e= 0 \u0026\u0026 mode \u003c= 2) {\n        std::cout \u003c\u003c ops[mode](a,b) \u003c\u003c '\\n';\n    } else {\n        std::cout \u003c\u003c \"Invalid \";\n    }\n}\n    // TODO: массив указателей и обработка команд\n}\n",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки задания пройдены.",
+        "codeHash": "1f45835959a7ac6dc7e1108b9da7e8163d4574363b1217a8fa6c0b9bc272f5b2",
+        "compiler": "rinzler",
+        "standard": "C++20 / GCC 15",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Пример",
+            "input": "8 3 4\n0 1 2 3\n",
+            "expected": "11\n5\n24\nInvalid\n",
+            "actual": "11\n5\n24\nInvalid ",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1050,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Отрицательные",
+            "input": "-4 -5 3\n2 1 0\n",
+            "expected": "20\n1\n-9\n",
+            "actual": "20\n1\n-9\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 847,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Одна команда",
+            "input": "0 9 1\n2\n",
+            "expected": "0\n",
+            "actual": "0\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1049,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Ошибки",
+            "input": "1 2 2\n-1 99\n",
+            "expected": "Invalid\nInvalid\n",
+            "actual": "Invalid Invalid ",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 840,
+            "message": "Проверка задания пройдена."
+          },
+          {
+            "name": "Повтор",
+            "input": "4 2 3\n1 1 1\n",
+            "expected": "2\n2\n2\n",
+            "actual": "2\n2\n2\n",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1054,
+            "message": "Проверка задания пройдена."
+          }
+        ],
+        "durationMs": 4841,
+        "checkedAt": "2026-12-10T15:13:21.520811759Z"
+      },
+      "updatedAt": "2026-12-10T15:13:26.362936407Z"
+    },
+    "3.1": {
+      "code": "#include \u003ciostream\u003e\nbool isEven(int x){return x%2==0;}\nbool isPositive(int x){return x\u003e0;}\nbool isNegative(int x){return x\u003c0;}\nint count(const int* data,int n,bool (*pred)(int)){\n    // TODO\n    int res = 0;\n    for (int i = 0; i \u003c n; ++i){\n        if (pred(data[i])){\n            ++res;\n        }\n    }\n    return 0;\n}\nint main(){int n{},mode{};std::cin\u003e\u003en\u003e\u003emode;int data[20]{};for(int i=0;i\u003cn;++i)std::cin\u003e\u003edata[i];\n    // TODO: выбрать pred, проверить и вызвать count\n    \n}\n",
+      "updatedAt": "2026-12-10T15:30:45.150356381Z"
+    },
+    "3.2": {
+      "code": "#include \u003ciostream\u003e\nint plus3(int x){return x+3;}\nint negate(int x){return -x;}\nint square(int x){return x*x;}\nvoid transform(int* data,int n,int (*op)(int)){\n    // TODO\n}\nint main(){int n{},mode{};std::cin\u003e\u003en\u003e\u003emode;int data[20]{};for(int i=0;i\u003cn;++i)std::cin\u003e\u003edata[i];\n    // TODO: выбор и вывод\n}\n",
+      "updatedAt": "0001-01-01T00:00:00Z"
+    },
+    "4.1": {
+      "code": "#include \u003ciostream\u003e\nint smaller(int a,int b){return a\u003cb?a:b;}\nint larger(int a,int b){return a\u003eb?a:b;}\nint distance(int a,int b){return a\u003eb?a-b:b-a;}\nint (*selectOp(int mode))(int,int){\n    // TODO\n    return nullptr;\n}\nint main(){int mode{},a{},b{};std::cin\u003e\u003emode\u003e\u003ea\u003e\u003eb;\n    // TODO: получить указатель и вызвать\n}\n",
+      "updatedAt": "0001-01-01T00:00:00Z"
+    },
+    "4.2": {
+      "code": "#include \u003ciostream\u003e\nusing Operation = int (*)(int);\nint absolute(int x){return x\u003c0?-x:x;}\nint doubleValue(int x){return 2*x;}\nint clampValue(int x){return x\u003c0?0:(x\u003e50?50:x);}\nOperation selectOp(int mode){\n    // TODO: массив и возврат адреса\n    return nullptr;\n}\nint aggregate(const int* data,int n,Operation op){\n    // TODO: обход и callback\n    return 0;\n}\nint main(){int n{},mode{};std::cin\u003e\u003en\u003e\u003emode;int data[20]{};for(int i=0;i\u003cn;++i)std::cin\u003e\u003edata[i];\n    // TODO: выбор, проверка и вывод\n}\n",
+      "updatedAt": "0001-01-01T00:00:00Z"
+    }
+  }
+}
